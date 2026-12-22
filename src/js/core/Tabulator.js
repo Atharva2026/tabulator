@@ -245,19 +245,19 @@ class Tabulator extends ModuleBinder{
 		
 		//set table height
 		if(options.height){
-			options.height = isNaN(options.height) ? options.height : options.height + "px";
+			options.height = Number.isNaN(Number(options.height)) ? options.height : options.height + "px";
 			element.style.height = options.height;
 		}
 		
 		//set table min height
 		if(options.minHeight !== false){
-			options.minHeight = isNaN(options.minHeight) ? options.minHeight : options.minHeight + "px";
+			options.minHeight = Number.isNaN(Number(options.minHeight)) ? options.minHeight : options.minHeight + "px";
 			element.style.minHeight = options.minHeight;
 		}
 		
 		//set table maxHeight
 		if(options.maxHeight !== false){
-			options.maxHeight = isNaN(options.maxHeight) ? options.maxHeight : options.maxHeight + "px";
+			options.maxHeight = Number.isNaN(Number(options.maxHeight)) ? options.maxHeight : options.maxHeight + "px";
 			element.style.maxHeight = options.maxHeight;
 		}
 	}
@@ -861,21 +861,21 @@ class Tabulator extends ModuleBinder{
 	}
 	
 	setHeight(height){
-		this.options.height = isNaN(height) ? height : height + "px";
+		this.options.height = Number.isNaN(Number(height)) ? height : height + "px";
 		this.element.style.height = this.options.height;
 		this.rowManager.initializeRenderer();
 		this.rowManager.redraw(true);
 	}
 
 	setMaxHeight(maxHeight){
-		this.options.maxHeight = isNaN(maxHeight) ? maxHeight : maxHeight + "px";
+		this.options.maxHeight = Number.isNaN(Number(maxHeight)) ? maxHeight : maxHeight + "px";
 		this.element.style.maxHeight = this.options.maxHeight;
 		this.rowManager.initializeRenderer();
 		this.rowManager.redraw(true);
 	}
 
 	setMinHeight(minHeight){
-		this.options.minHeight = isNaN(minHeight) ? minHeight : minHeight + "px";
+		this.options.minHeight = Number.isNaN(Number(minHeight)) ? minHeight : minHeight + "px";
 		this.element.style.minHeight = this.options.minHeight;
 		this.rowManager.initializeRenderer();
 		this.rowManager.redraw(true);
