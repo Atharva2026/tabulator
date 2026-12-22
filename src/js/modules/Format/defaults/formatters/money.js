@@ -35,7 +35,7 @@ export default function(cell, formatterParams, onRendered){
 
 	value = integer + decimal;
 	
-	if(sign === true){
+	if(sign && negativeSign === true){
 		value = "(" + value  + ")";
 		return after ? value + symbol : symbol + value;
 	}else{
