@@ -236,7 +236,7 @@ export default class ResizeColumns extends Module{
 	resize(e, column){
 		var x = this.getResizingClientX(e);
 
-		if (typeof x !== "number" || !isFinite(x)) {
+		if (typeof x !== "number" || !Number.isFinite(x)) {
 			console.warn("ResizeColumns: could not resolve pointer X from event", e);
 			return;
 		}
