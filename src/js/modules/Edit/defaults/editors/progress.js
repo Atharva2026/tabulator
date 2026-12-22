@@ -13,7 +13,7 @@ export default function(cell, onRendered, success, cancel, editorParams){
 	function updateValue(e){
 		var style = window.getComputedStyle(element, null);
 
-		var calcVal = (percent * Math.round(bar.offsetWidth / ((element.clientWidth - parseInt(style.getPropertyValue("padding-left")) - parseInt(style.getPropertyValue("padding-right")))/100))) + min;
+		var calcVal = (percent * Math.round(bar.offsetWidth / ((element.clientWidth - Number.parseInt(style.getPropertyValue("padding-left")) - Number.parseInt(style.getPropertyValue("padding-right")))/100))) + min;
 		success(calcVal, e);
 		element.setAttribute("aria-valuenow", calcVal);
 		element.setAttribute("aria-label", value);
@@ -54,8 +54,8 @@ export default function(cell, onRendered, success, cancel, editorParams){
 	element.style.padding = "4px 4px";
 
 	//make sure value is in range
-	value = Math.min(parseFloat(value), max);
-	value = Math.max(parseFloat(value), min);
+	value = Math.min(Number.parseFloat(value), max);
+	value = Math.max(Number.parseFloat(value), min);
 
 	//workout percentage
 	value = Math.round((value - min) / percent);
