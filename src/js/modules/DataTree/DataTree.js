@@ -561,7 +561,7 @@ export default class DataTree extends Module{
 			}else if(typeof HTMLElement !== "undefined" && subject instanceof HTMLElement){
 				if(parent.modules.dataTree){
 					match = parent.modules.dataTree.children.find((childRow) => {
-						return childRow instanceof Row ? childRow.element === subject : false;
+						return childRow instanceof Row ? childRow.element == subject : false;
 					});
 
 					if(match){
