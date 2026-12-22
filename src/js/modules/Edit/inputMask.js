@@ -32,7 +32,7 @@ export default function maskInput(el, options){
 						break;
 
 					case maskNumber:
-						if(isNaN(char)){
+						if(Number.isNaN(Number(char))){
 							e.preventDefault();
 							e.stopPropagation();
 							return false;
