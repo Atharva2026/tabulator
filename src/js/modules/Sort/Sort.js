@@ -322,7 +322,7 @@ export default class Sort extends Module{
 						break;
 					
 					default:
-						if(!isNaN(Number(value)) && value !== ""){
+						if(!Number.isNaN(Number(value)) && value !== ""){
 							sorter = "number";
 						}else{
 							if(value.match(/((^[0-9]+[a-z]+)|(^[a-z]+[0-9]+))+$/i)){
