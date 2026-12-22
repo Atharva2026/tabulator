@@ -40,7 +40,7 @@ export default class Clipboard extends Module{
 
 		this.rowRange = this.table.options.clipboardCopyRowRange;
 
-		if(this.mode === true || this.mode === "copy"){
+		if([true, "copy"].includes(this.mode)){
 			this.table.element.addEventListener("copy", (e) => {
 				var plain, html, list;
 
@@ -87,7 +87,7 @@ export default class Clipboard extends Module{
 			});
 		}
 
-		if(this.mode === true || this.mode === "paste"){
+		if([true, "paste"].includes(this.mode)){
 			this.table.element.addEventListener("paste", (e) => {
 				this.paste(e);
 			});
@@ -152,7 +152,7 @@ export default class Clipboard extends Module{
 		this.customSelection = false;
 	
 
-		if (this.mode === true || this.mode === "copy") {
+		if ([true, "copy"].includes(this.mode)) {
 
 			this.rowRange = range || this.table.options.clipboardCopyRowRange;
 
