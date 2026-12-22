@@ -479,7 +479,7 @@ export default class Page extends Module{
 		if(!rowCount){
 			this.max = 1;
 		}else{
-			this.max = this.size === true ?  1 : Math.ceil(rowCount/this.size);
+			this.max = typeof this.size === "boolean" ?  1 : Math.ceil(rowCount/this.size);
 		}
 		
 		if(this.page > this.max){
@@ -545,7 +545,7 @@ export default class Page extends Module{
 		var index = rows.indexOf(row);
 	
 		if(index > -1){
-			var page = this.size === true ? 1 : Math.ceil((index + 1) / this.size);
+			var page = typeof this.size === "boolean" ? 1 : Math.ceil((index + 1) / this.size);
 			
 			return this.setPage(page);
 		}else{
@@ -734,7 +734,7 @@ export default class Page extends Module{
 			
 			this.setMaxRows(data.length);
 			
-			if(this.size === true){
+			if(typeof this.size === "boolean"){
 				start = 0;
 				end = data.length;
 			}else{
