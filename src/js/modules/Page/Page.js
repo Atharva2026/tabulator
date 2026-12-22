@@ -500,7 +500,7 @@ export default class Page extends Module{
 	//set the maximum page
 	setMaxPage(max){
 		
-		max = parseInt(max);
+		max = Number.parseInt(max);
 		
 		this.max = max || 1;
 		
@@ -526,7 +526,7 @@ export default class Page extends Module{
 				return this.setPage(this.max);
 		}
 		
-		page = parseInt(page);
+		page = Number.parseInt(page);
 		
 		if((page > 0 && page <= this.max) || this.mode !== "local"){
 			this.page = page;
@@ -556,7 +556,7 @@ export default class Page extends Module{
 	
 	setPageSize(size){
 		if(size !== true){
-			size = parseInt(size);
+			size = Number.parseInt(size);
 		}
 
 		if(size > 0){
@@ -739,7 +739,7 @@ export default class Page extends Module{
 				end = data.length;
 			}else{
 				start = this.size * (this.page - 1);
-				end = start + parseInt(this.size);
+				end = start + Number.parseInt(this.size);
 			}
 			
 			this._setPageButtons();
@@ -810,7 +810,7 @@ export default class Page extends Module{
 		}
 		
 		if(data.data){
-			this.max = parseInt(data.last_page) || 1;
+			this.max = Number.parseInt(data.last_page) || 1;
 
 			this.remoteRowCountEstimate = typeof data.last_row !== "undefined" ? data.last_row : (data.last_page * this.size - (this.page == data.last_page ? (this.size - data.data.length) : 0));
 			
