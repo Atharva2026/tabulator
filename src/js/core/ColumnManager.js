@@ -244,7 +244,7 @@ export default class ColumnManager extends CoreFeature {
 				break;
 			
 			default:
-				if(!isNaN(Number(value)) && value !== ""){
+				if(!Number.isNaN(Number(value)) && value !== ""){
 					sorter = "number";
 				}else{
 					if(value.match(/((^[0-9]+[a-z]+)|(^[a-z]+[0-9]+))+$/i)){
@@ -674,13 +674,13 @@ export default class ColumnManager extends CoreFeature {
 				
 				width = column.definition.width || 0;
 				
-				minWidth = parseInt(column.minWidth);
+				minWidth = Number.parseInt(column.minWidth);
 				
 				if(typeof(width) == "string"){
 					if(width.indexOf("%") > -1){
-						colWidth = (totalWidth / 100) * parseInt(width) ;
+						colWidth = (totalWidth / 100) * Number.parseInt(width) ;
 					}else{
-						colWidth = parseInt(width);
+						colWidth = Number.parseInt(width);
 					}
 				}else{
 					colWidth = width;
