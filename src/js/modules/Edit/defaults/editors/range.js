@@ -45,7 +45,7 @@ export default function(cell, onRendered, success, cancel, editorParams){
 	function onChange(e){
 		var value = input.value;
 		
-		if(!isNaN(value) && value !==""){
+		if(!Number.isNaN(Number(value)) && value !==""){
 			value = Number(value);
 		}
 		
