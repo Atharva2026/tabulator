@@ -990,7 +990,7 @@ export default class SelectRange extends Module {
 	addRange(start, end) {
 		var  range;
 		
-		if(this.maxRanges !== true && this.ranges.length >= this.maxRanges){
+		if(typeof this.maxRanges !== "boolean" && this.ranges.length >= this.maxRanges){
 			this.ranges.shift().destroy();
 		}
 		
