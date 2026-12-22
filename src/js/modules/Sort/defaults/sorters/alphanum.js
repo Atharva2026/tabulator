@@ -11,7 +11,7 @@ export default function(as, bs, aRow, bRow, column, dir, params){
 		emptyAlign =  1;
 	}else{
 
-		if(isFinite(as) && isFinite(bs)) return as - bs;
+		if(Number.isFinite(Number(as)) && Number.isFinite(Number(bs))) return as - bs;
 		a = String(as).toLowerCase();
 		b = String(bs).toLowerCase();
 		if(a === b) return 0;
@@ -23,7 +23,7 @@ export default function(as, bs, aRow, bRow, column, dir, params){
 			a1= a[i];
 			b1= b[i++];
 			if(a1 !== b1){
-				if(isFinite(a1) && isFinite(b1)){
+				if(Number.isFinite(Number(a1)) && Number.isFinite(Number(b1))){
 					if(a1.charAt(0) === "0") a1 = "." + a1;
 					if(b1.charAt(0) === "0") b1 = "." + b1;
 					return a1 - b1;
