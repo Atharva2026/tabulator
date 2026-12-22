@@ -281,7 +281,7 @@ export default class SelectRow extends Module{
 	//select an individual row
 	_selectRow(rowInfo, silent, force){
 		//handle max row count
-		if(!isNaN(this.table.options.selectableRows) && this.table.options.selectableRows !== true && !force){
+		if(!Number.isNaN(this.table.options.selectableRows) && this.table.options.selectableRows !== true && !force){
 			if(this.selectedRows.length >= this.table.options.selectableRows){
 				if(this.table.options.selectableRowsRollingSelection){
 					this._deselectRow(this.selectedRows[0]);
